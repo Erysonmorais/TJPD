@@ -21,11 +21,25 @@
         .container {
             max-width: 1000px;
             margin: 0 auto;
+            /* Marca d'água aplicada aqui */
+            background-image: url('Logo Nosyre Tech.png');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: 400px auto; /* Tamanho da logo */
+            background-attachment: fixed;
+            background-blend-mode: overlay; /* Faz a imagem interagir com o fundo */
+            opacity: 1; /* O container mantém a opacidade total */
+        }
+        
+        /* Garantir que o conteúdo fique sobreposto à marca d'água */
+        .sim-header, #questionsContainer {
+            position: relative;
+            z-index: 1;
         }
 
         /* HEADER GLASS */
         .sim-header {
-            background: rgba(18, 25, 45, 0.85);
+            background: rgba(18, 25, 45, 0.9); /* Aumentei um pouco a opacidade para legibilidade */
             backdrop-filter: blur(12px);
             border-radius: 2rem;
             padding: 1.5rem 2rem;
@@ -120,7 +134,7 @@
 
         /* Cards */
         .question-card {
-            background: #111827;
+            background: rgba(17, 24, 39, 0.95); /* Leve transparência para destacar o papel de parede */
             border-radius: 1.5rem;
             margin-bottom: 1.8rem;
             border: 1px solid #1f2a44;
@@ -243,10 +257,6 @@
 </div>
 
 <script>
-    // ============================================================
-    // 120 QUESTÕES ABRANGENDO TODO O MATERIAL (NÍVEL INTERMEDIÁRIO)
-    // ORGANIZADAS DE FORMA MESCLADA (teoria, crime, culpabilidade, erro, concurso)
-    // ============================================================
     const questions = [
         { text: "Para a teoria tripartida do crime, são elementos essenciais:", options: ["A) Conduta, resultado e nexo causal.", "B) Fato típico, ilicitude e culpabilidade.", "C) Tipicidade, punibilidade e imputabilidade.", "D) Ação, omissão e dolo."], correct: "B", explanation: "O conceito analítico exige fato típico, antijurídico e culpável." },
         { text: "O iter criminis NÃO inclui a fase de:", options: ["A) Cogitação.", "B) Preparação.", "C) Exaurimento como fase obrigatória.", "D) Execução."], correct: "C", explanation: "Exaurimento não é fase obrigatória, é fenômeno posterior à consumação." },
@@ -285,11 +295,8 @@
         { text: "Sobre a comunicabilidade de circunstâncias judiciais, é correto:", options: ["A) As pessoais sempre se comunicam.", "B) As objetivas se comunicam se conhecidas.", "C) Nunca se comunicam.", "D) Apenas as agravantes se comunicam."], correct: "B", explanation: "Art. 30 c/c doutrina: circunstâncias objetivas comunicam-se se todos conhecem." }
     ];
 
-    // Duplicar + gerar 120 questões (para atingir 120 com conteúdo variado)
-    // Como o banco base tem 35 questões únicas, expandimos para 120 mantendo a qualidade e evitando repetições idênticas, mas com variação.
     function expandTo120(baseArray) {
         let expanded = [...baseArray];
-        // Adicionar mais questões derivadas com pequenas variações sem perder o rigor
         const extra = [
             { text: "O princípio da alteridade no direito penal significa que:", options: ["A) Crime não pode ser apenas um pensamento.", "B) Só se pune quem causa lesão a terceiro.", "C) A vítima deve ser pessoa determinada.", "D) A pena deve ser pessoal."], correct: "B", explanation: "O direito penal veda punição de condutas autolesivas." },
             { text: "Tentativa branca (incruenta) ocorre quando:", options: ["A) A vítima não é atingida.", "B) O agente desiste.", "C) Há arrependimento posterior.", "D) Há lesão leve."], correct: "A", explanation: "A vítima não sofre lesão (ex: tiro errado sem contato)." },
